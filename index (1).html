@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070709" />
+  <title>Hina AI — Personal Hindi, Hinglish &amp; English Android Voice Assistant</title>
+  <meta
+    name="description"
+    content="Hina AI is a native Android personal voice assistant engineered for Hindi, Hinglish &amp; English commands with Gemini AI Brain, Pinned ElevenLabs Voice ID, 0ms Offline Engine, and Keystore AES-256-GCM encrypted vault. Available on ToolvorAI Store. Developed by Ankit Kumar."
+  />
+  <meta property="og:title" content="Hina AI — Personal Android AI Assistant" />
+  <meta
+    property="og:description"
+    content="Download on ToolvorAI Store, read the complete API Key &amp; Voice ID setup guide, and view the official Privacy Policy for Hina AI. Built by Ankit Kumar (learnwithankit.odoo.com)."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --obsidian: #070709;
+      --deep-charcoal: #111217;
+      --elevated-charcoal: #191b22;
+      --soft-charcoal: #232630;
+      --metallic-gold: #d4af37;
+      --champagne-gold: #f3d88c;
+      --burnished-gold: #9e7b23;
+      --subtle-gold-border: #443616;
+      --gold-glow: rgba(212, 175, 55, 0.22);
+      --warm-white: #f6f3ec;
+      --warm-grey: #a8a296;
+      --muted-grey: #6e6a63;
+      --emerald: #3fd08f;
+      --amber: #f5b841;
+      --cyan: #56c2f6;
+      --crimson: #e5534b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-width: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(63, 208, 143, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(86, 194, 246, 0.05), transparent 45%);
+      color: var(--warm-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      margin: 0 0 0.6rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--warm-grey);
+    }
+
+    a {
+      color: var(--champagne-gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--metallic-gold);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(212, 175, 55, 0.11);
+      color: var(--champagne-gold);
+      padding: 0.16em 0.45em;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      word-break: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Mobile Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--subtle-gold-border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: var(--warm-white);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--champagne-gold);
+    }
+
+    .brand-orb-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--champagne-gold), var(--metallic-gold) 58%, #4d3808 100%);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--obsidian);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--warm-grey);
+      transition: background 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--champagne-gold);
+      outline: none;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold));
+      color: var(--obsidian) !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold)) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--subtle-gold-border);
+      background: var(--deep-charcoal);
+      color: var(--champagne-gold);
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(17, 18, 23, 0.98);
+        border-bottom: 1px solid var(--subtle-gold-border);
+        padding: 0.75rem 1.25rem 1.15rem;
+        gap: 0.4rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        justify-content: center;
+        border-radius: 12px;
+      }
+    }
+
+    /* Sections & Common Cards */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: linear-gradient(180deg, rgba(17, 18, 23, 0.65), rgba(17, 18, 23, 0.3));
+      border-top: 1px solid rgba(68, 54, 22, 0.45);
+      border-bottom: 1px solid rgba(68, 54, 22, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--champagne-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      color: var(--warm-white);
+    }
+
+    .section-head p {
+      font-size: 1.03rem;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--champagne-gold), var(--metallic-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(25, 27, 34, 0.92), rgba(17, 18, 23, 0.95));
+      border: 1px solid var(--subtle-gold-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.62);
+      transform: translateY(-2px);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 3.25rem 0;
+      }
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.75rem 0 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-actions,
+      .hero-badges {
+        justify-content: center;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5vw, 3.55rem);
+      color: var(--warm-white);
+      margin-bottom: 1rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      color: var(--warm-grey);
+      max-width: 620px;
+      margin-bottom: 1.65rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold));
+      color: var(--obsidian);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(25, 27, 34, 0.85);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--champagne-gold);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--champagne-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--deep-charcoal);
+      border: 1px solid var(--subtle-gold-border);
+      color: var(--warm-white);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-emerald { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .dot-gold { background: var(--metallic-gold); box-shadow: 0 0 8px var(--metallic-gold); }
+    .dot-cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+    /* Animated Hina Golden Orb Preview */
+    .orb-showcase {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12), rgba(17, 18, 23, 0.94) 68%);
+      border: 1px solid var(--subtle-gold-border);
+      border-radius: 28px;
+      padding: 2.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb-ring-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .orb-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      animation: orbPulse 3.2s ease-in-out infinite;
+    }
+
+    .orb-halo-2 {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px dashed rgba(243, 216, 140, 0.42);
+      animation: orbSpin 14s linear infinite;
+    }
+
+    .orb-core {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #fff6d2 0%, var(--champagne-gold) 28%, var(--metallic-gold) 65%, #5b4009 100%);
+      box-shadow:
+        0 0 38px rgba(212, 175, 55, 0.55),
+        inset 0 0 22px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--obsidian);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      animation: orbFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes orbSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .orb-caption {
+      font-size: 0.92rem;
+      color: var(--champagne-gold);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .orb-sub {
+      font-size: 0.84rem;
+      color: var(--warm-grey);
+      margin-bottom: 0;
+    }
+
+    /* Feature Icons & Content */
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.13);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-gold);
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--warm-white);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Setup Guide Timeline */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .step-card {
+      background: linear-gradient(180deg, rgba(25, 27, 34, 0.95), rgba(17, 18, 23, 0.98));
+      border: 1px solid var(--subtle-gold-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .step-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold));
+      color: var(--obsidian);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      margin-bottom: 0.35rem;
+    }
+
+    .step-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--warm-grey);
+    }
+
+    .step-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .step-list strong {
+      color: var(--warm-white);
+    }
+
+    .vault-preview-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 9, 0.82);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .vault-preview-box span {
+      color: var(--champagne-gold);
+      font-weight: 600;
+    }
+
+    /* Interactive Command Tabs */
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--subtle-gold-border);
+      background: var(--deep-charcoal);
+      color: var(--warm-grey);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      border-color: var(--metallic-gold);
+      color: var(--obsidian);
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold));
+    }
+
+    .command-panel {
+      display: none;
+    }
+
+    .command-panel.active {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .command-panel.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cmd-item {
+      background: var(--deep-charcoal);
+      border: 1px solid var(--subtle-gold-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .cmd-phrase {
+      color: var(--champagne-gold);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cmd-desc {
+      font-size: 0.9rem;
+      color: var(--warm-grey);
+      margin: 0;
+    }
+
+    /* Privacy Policy Document Box */
+    .policy-wrapper {
+      background: linear-gradient(180deg, #111217, #0c0d11);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      padding: clamp(1.35rem, 3vw, 2.5rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .policy-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--subtle-gold-border);
+    }
+
+    .policy-meta {
+      font-size: 0.88rem;
+      color: var(--warm-grey);
+    }
+
+    .policy-meta strong {
+      color: var(--champagne-gold);
+    }
+
+    .policy-block {
+      margin-bottom: 1.75rem;
+    }
+
+    .policy-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-block h3 {
+      font-size: 1.16rem;
+      color: var(--champagne-gold);
+      margin-bottom: 0.55rem;
+    }
+
+    .policy-block ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--warm-grey);
+    }
+
+    .policy-block li {
+      margin-bottom: 0.45rem;
+    }
+
+    .policy-block strong {
+      color: var(--warm-white);
+    }
+
+    .perm-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--subtle-gold-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid rgba(68, 54, 22, 0.55);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--champagne-gold);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--warm-grey);
+    }
+
+    td strong {
+      color: var(--warm-white);
+    }
+
+    /* Developer Credit Card & Footer */
+    .dev-credit-card {
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.16), rgba(25, 27, 34, 0.96) 65%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      padding: clamp(1.4rem, 3vw, 2.35rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .dev-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--metallic-gold), var(--champagne-gold));
+      color: var(--obsidian);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .dev-info-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .dev-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dev-cta-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--subtle-gold-border);
+      padding: 2.5rem 0 2.25rem;
+      background: #050507;
+      font-size: 0.9rem;
+      color: var(--muted-grey);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(68, 54, 22, 0.45);
+    }
+
+    .footer-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.84rem;
+      color: var(--warm-grey);
+      margin: 0;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--champagne-gold);
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--warm-grey);
+    }
+
+    .footer-credit-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 760px) {
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        padding: 0.32rem 0.78rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .dev-credit-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.6rem 1.25rem;
+        gap: 1.25rem;
+      }
+
+      .dev-info-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex: 1 1 auto;
+        width: 100%;
+        gap: 0.9rem;
+      }
+
+      .dev-cta-btn {
+        width: 100%;
+        font-size: 0.88rem;
+        padding: 0.82rem 1rem;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-brand-wrap {
+        align-items: center;
+      }
+
+      .footer-nav {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-credit-links {
+        justify-content: center;
+      }
+    }
+
+    .toast-copy {
+      font-size: 0.85rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-left: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-copy.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="Hina AI Home">
+        <span class="brand-orb-mini" aria-hidden="true">H</span>
+        <span>Hina AI</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#setup-guide">API &amp; Key Guide</a></li>
+        <li><a href="#commands">Voice Commands</a></li>
+        <li><a href="#privacy-policy">Privacy Policy</a></li>
+        <li><a href="#developer" class="nav-cta">Developer Credit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Android 10+ • Hindi • Hinglish • English</span>
+          <h1>
+            Meet <span class="gold-text">Hina AI</span> — Your Intelligent, Warm &amp; Privacy-First Android Companion
+          </h1>
+          <p class="hero-lead">
+            Hina AI combines a <strong>0ms Offline Command Engine</strong> with your own
+            <strong>Google Gemini AI Brain</strong> and <strong>Pinned ElevenLabs Voice ID</strong>.
+            From launching exact apps, scheduling alarms, and universal copy-paste to warm Hinglish friendship —
+            everything is encrypted locally on your device.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://toolvoraistore.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Download on ToolvorAI Store &rarr;
+            </a>
+            <a href="#setup-guide" class="btn btn-outline">
+              API &amp; Key Setup Guide
+            </a>
+            <a href="#privacy-policy" class="btn btn-outline">
+              Privacy Policy
+            </a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="status-pill"><span class="dot dot-emerald"></span> Official Store: ToolvorAI Store</span>
+            <span class="status-pill"><span class="dot dot-gold"></span> Strict Custom Voice ID Lock</span>
+            <span class="status-pill"><span class="dot dot-cyan"></span> Keystore AES-256-GCM Vault</span>
+          </div>
+        </div>
+
+        <aside class="orb-showcase" aria-label="Hina AI Voice Orb Preview">
+          <div class="orb-ring-wrap" aria-hidden="true">
+            <div class="orb-halo"></div>
+            <div class="orb-halo-2"></div>
+            <div class="orb-core">HINA</div>
+          </div>
+          <div class="orb-caption">"Haan dost, bolo aaj kya kaam karein?"</div>
+          <p class="orb-sub">
+            2GB RAM Friendly • Siri-Style Floating Voice Orb • Zero Ads &amp; Zero Telemetry
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Core Architecture &amp; Capabilities</span>
+          <h2>Everything Built Into <span class="gold-text">Hina AI</span></h2>
+          <p>
+            Designed specifically for smooth performance on real Android devices — combining natural human-like
+            voice interaction, deterministic offline tools, and optional cloud intelligence under your complete control.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">🧠</div>
+            <h3>Hybrid Gemini Brain + 0ms Offline</h3>
+            <p>
+              Enter your own Google Gemini API key in Settings so Hina thinks, reasons, and chats naturally using
+              <code>gemini-2.5-flash</code> (with smart fallback). Essential commands like calls, math, timers, and
+              device controls still execute in <strong>0ms locally</strong> without burning API quota.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">🎙️</div>
+            <h3>Pinned ElevenLabs Voice ID</h3>
+            <p>
+              Paste your ElevenLabs API key and your exact copied <strong>Voice ID</strong> (or ElevenLabs voice URL).
+              Hina strictly enforces ONLY that pinned Voice ID — never randomly switching to another ElevenLabs voice,
+              with natural emotion-modulated Android TTS as offline backup.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">🔐</div>
+            <h3>Password-Locked Key Vault</h3>
+            <p>
+              Your security password is hashed with salted PBKDF2, and both your ElevenLabs &amp; Gemini API keys are
+              encrypted on-device via <strong>Android Keystore AES-256-GCM</strong>. Keys can never be viewed or edited
+              without verifying your password.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">📱</div>
+            <h3>Accurate App &amp; Phone Controls</h3>
+            <p>
+              Reads installed apps dynamically via <code>PackageManager</code> and matches official names, Hindi/Hinglish
+              aliases, and nicknames. Supports Flashlight, Volume, DND, Wi-Fi/Bluetooth settings panels, Timers,
+              Alarms, and persisted Scheduled Tasks.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">📋</div>
+            <h3>Universal Copy-Paste &amp; WhatsApp</h3>
+            <p>
+              Say <em>"Isko copy karo"</em> or <em>"Ab yahan paste karo"</em> to copy &amp; paste across supported
+              apps. Pre-fills WhatsApp chats safely with confirmation prompts before calls or messages.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">🛡️</div>
+            <h3>Zero-Trust Privacy Guardrails</h3>
+            <p>
+              <code>SensitiveContentFilter</code> automatically blocks passwords, OTPs, UPI PINs, and CVVs from being
+              stored in local memory or read by Accessibility screen summaries. No ads, no trackers, no third-party
+              analytics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete First Launch & API Key Setup Guide -->
+    <section id="setup-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Step-By-Step Onboarding Guide</span>
+          <h2>App Open Hone Ke Baad <span class="gold-text">Keys Kaise Aur Kahan Lagayein?</span></h2>
+          <p>
+            Follow this exact step-by-step guide after opening Hina AI for the first time — where to generate your
+            ElevenLabs Voice ID &amp; Gemini API Key, and exactly where to paste them inside the app.
+          </p>
+        </div>
+
+        <div class="steps-stack">
+          <!-- Step 1 -->
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <div>
+              <span class="step-tag">First-Launch Screen (App Open Hote Hi)</span>
+              <h3>Create Your Nickname &amp; Security Password</h3>
+              <p>
+                Jab aap pehli baar Hina AI open karte hain, aapko <strong>First-Launch Vault Setup</strong> screen dikhegi:
+              </p>
+              <ul class="step-list">
+                <li><strong>User Nickname:</strong> Apna naam ya nickname likhein (e.g., <em>Ankit</em>) — Hina isi naam se baat karegi.</li>
+                <li><strong>Security Password (Min 4 chars):</strong> Apna personal vault password banayein aur confirm karein. Ye password future mein aapki API keys ko lock/unlock karne ke kaam aayega.</li>
+                <li><strong>Optional Fast Setup:</strong> Aap chaho to yahin par apni ElevenLabs Key, Voice ID aur Gemini API Key paste kar sakte hain — ya khali chhodkar <strong>"Save &amp; Start Hina AI"</strong> dabakar baad mein Settings se add kar sakte hain.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <div>
+              <span class="step-tag">Hina Ka Smart Dimag (Brain Setup)</span>
+              <h3>Gemini API Key Kaise Nikalein Aur Kahan Lagayein</h3>
+              <p>
+                Hina ke smart reasoning, coding help, emotional friendship aur intelligent Hinglish replies ke liye apni free ya paid Google Gemini API key lagayein:
+              </p>
+              <ul class="step-list">
+                <li><strong>Key Kaise Aayegi:</strong> Browser mein <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> open karein &rarr; Google account se Sign In karein &rarr; <strong>"Create API key"</strong> par click karke key copy karein (ye <code>AIza...</code> se shuru hoti hai).</li>
+                <li><strong>App Mein Kahan Lagegi:</strong> Hina AI mein <strong>Settings (&#9881;)</strong> kholein &rarr; <strong>"GEMINI AI BRAIN VAULT (PASSWORD PROTECTED)"</strong> card par jaayein &rarr; <strong>"Unlock &amp; Set Gemini Key"</strong> tap karein.</li>
+                <li><strong>Verify &amp; Save:</strong> Apna Step-1 wala Security Password daalein &rarr; Gemini API Key paste karein &rarr; <strong>Save</strong> par click karein.</li>
+              </ul>
+              <div class="vault-preview-box">
+                <span>Path: Settings &rarr; Gemini AI Brain Vault &rarr; Unlock &amp; Set Gemini Key</span>
+                <code>Status: Gemini Brain Active</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <div>
+              <span class="step-tag">Custom Human Voice Setup (Strict Voice ID)</span>
+              <h3>ElevenLabs API Key &amp; Pinned Voice ID Kaise Lagayein</h3>
+              <p>
+                Apni pasand ki exact ElevenLabs awaaz set karne ke liye API Key ke saath us voice ki <strong>Voice ID</strong> bhi paste karni hoti hai:
+              </p>
+              <ul class="step-list">
+                <li><strong>API Key Kaise Aayegi:</strong> <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">elevenlabs.io</a> par login karein &rarr; Profile icon &rarr; <strong>API Keys</strong> section mein jaakar nayi API key banayein aur copy karein.</li>
+                <li><strong>Voice ID Kaise Nikalein:</strong> ElevenLabs mein <strong>Voices / Voice Library</strong> kholein &rarr; apni pasand ki voice ke 3-dots / ID button se <strong>Copy Voice ID</strong> karein (ya voice share URL copy kar lein — Hina URL se bhi ID automatically nikaal leti hai).</li>
+                <li><strong>App Mein Kahan Lagegi:</strong> Hina AI mein <strong>Settings &rarr; "VOICE KEY VAULT (PASSWORD PROTECTED)" &rarr; "Unlock &amp; Edit Voice"</strong> tap karein &rarr; Security Password daalein &rarr; <strong>ElevenLabs API Key</strong> aur <strong>Pinned Voice ID</strong> dono paste karke <strong>Save</strong> karein.</li>
+                <li><strong>Strict Voice Rule:</strong> Voice ID save karne ke baad Hina <strong>sirf usi exact Voice ID</strong> se bolegi. Agar kabhi internet off ho ya quota khatam ho, tabhi local offline Android voice chalegi.</li>
+              </ul>
+              <div class="vault-preview-box">
+                <span>Path: Settings &rarr; Voice Key Vault &rarr; Unlock &amp; Edit Voice</span>
+                <code>Pinned Voice ID: Strict — Sirf Yahi Awaaz</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="step-card">
+            <div class="step-num">04</div>
+            <div>
+              <span class="step-tag">Optional Power Permissions</span>
+              <h3>Mic, Floating Orb, Accessibility &amp; Hands-Free Wake Mode</h3>
+              <p>
+                Keys lagane ke baad aap Hina ko apni marzi ke mutabik permissions de sakte hain (sab optional hain):
+              </p>
+              <ul class="step-list">
+                <li><strong>Microphone:</strong> Voice commands sunne aur Hands-Free Wake Word (<em>"Hey Hina"</em>) ke liye.</li>
+                <li><strong>Display Over Other Apps (Overlay):</strong> Kisi bhi app ke upar golden Floating Voice Orb use karne ke liye.</li>
+                <li><strong>Accessibility Service (Optional):</strong> Universal Copy-Paste (<em>"Isko copy karo"</em> / <em>"Yahan paste karo"</em>) aur screen reading automation ke liye.</li>
+                <li><strong>Settings Backup:</strong> Password change karna ho ya daily local backup export karna ho, Settings ke Smart Auto Backup card se ek tap mein kar sakte hain.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Voice Commands Showcase -->
+    <section id="commands" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Hindi • Hinglish • English Commands</span>
+          <h2>Try Talking To <span class="gold-text">Hina Naturally</span></h2>
+          <p>
+            Select a category below to see how naturally Hina understands mixed Hinglish, Hindi, and English commands.
+          </p>
+        </div>
+
+        <div class="tabs-row" role="tablist" aria-label="Voice Command Categories">
+          <button type="button" class="tab-btn active" data-tab="apps" role="tab" aria-selected="true">Apps &amp; Controls</button>
+          <button type="button" class="tab-btn" data-tab="whatsapp" role="tab" aria-selected="false">WhatsApp &amp; Calls</button>
+          <button type="button" class="tab-btn" data-tab="gemini" role="tab" aria-selected="false">Gemini Brain &amp; Web</button>
+          <button type="button" class="tab-btn" data-tab="clipboard" role="tab" aria-selected="false">Copy-Paste &amp; Offline</button>
+        </div>
+
+        <div id="tab-apps" class="command-panel active" role="tabpanel">
+          <div class="cmd-item">
+            <div class="cmd-phrase">"YouTube kholo" / "WhatsApp open karo"</div>
+            <p class="cmd-desc">Dynamically checks installed apps via PackageManager &amp; aliases and launches the exact matching app.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Flashlight on karo" / "DND chalu karo"</div>
+            <p class="cmd-desc">Executes instantly at 0ms offline speed for torch, volume, brightness, or system panels.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Subah 7 baje ka alarm lagao"</div>
+            <p class="cmd-desc">Sets exact alarms or delayed reminders backed by WorkManager &amp; AlarmManager persistence.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"YouTube par Arijit Singh search karo"</div>
+            <p class="cmd-desc">Directly opens in-app search results instead of stopping at the home screen.</p>
+          </div>
+        </div>
+
+        <div id="tab-whatsapp" class="command-panel" role="tabpanel">
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Rahul ko WhatsApp par message bhejo"</div>
+            <p class="cmd-desc">Resolves contact safely, asks confirmation via ApprovalManager, and pre-fills WhatsApp chat.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Mummy ko call lagao"</div>
+            <p class="cmd-desc">Matches saved contacts accurately and initiates call with safety confirmation.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Aaj kitni incoming calls aayi?"</div>
+            <p class="cmd-desc">Reads local phone activity summary (only if Call Log permission is granted).</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Last notification padh kar sunao"</div>
+            <p class="cmd-desc">Summarizes recent non-sensitive notifications clearly using your selected voice.</p>
+          </div>
+        </div>
+
+        <div id="tab-gemini" class="command-panel" role="tabpanel">
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Python aur Kotlin mein difference simple Hinglish mein samjhao"</div>
+            <p class="cmd-desc">Routes seamlessly to your Gemini AI Brain when online &amp; configured for intelligent explanations.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Aaj mood thoda low hai, koi acchi baat sunao"</div>
+            <p class="cmd-desc">Responds like a caring, expressive friend with contextual emotion &amp; warm voice modulation.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Aaj India mein gold ka rate kya hai?"</div>
+            <p class="cmd-desc">Uses silent background web search &amp; synthesized spoken answers without unnecessary Chrome tabs.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Mera naam yaad rakhna"</div>
+            <p class="cmd-desc">Saves non-sensitive preferences in local Room SQLite memory and recalls them naturally later.</p>
+          </div>
+        </div>
+
+        <div id="tab-clipboard" class="command-panel" role="tabpanel">
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Isko copy karo" / "Ab yahan paste karo"</div>
+            <p class="cmd-desc">Captures visible or selected content and pastes the freshest copied item into active text fields.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"250 plus 175 kitna hota hai?"</div>
+            <p class="cmd-desc">Instant Hinglish offline math &amp; unit conversion calculator without needing internet.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"10 minute ka timer lagao"</div>
+            <p class="cmd-desc">Starts an offline countdown timer or stopwatch directly inside Hina AI.</p>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-phrase">"Battery kitni hai aur storage kitni bachi hai?"</div>
+            <p class="cmd-desc">Reports real-time device battery level, RAM, and storage availability locally.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Privacy Policy Section -->
+    <section id="privacy-policy">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">App Transparency &amp; Security</span>
+          <h2>Official <span class="gold-text">Privacy Policy</span></h2>
+          <p>
+            Official Privacy &amp; Security Policy for <strong>Hina AI</strong>, distributed via
+            <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>
+            (<code>toolvoraistore.vercel.app</code>). Everything below accurately reflects how Hina AI handles your data on-device.
+          </p>
+        </div>
+
+        <div class="policy-wrapper" id="privacyPolicyDocument">
+          <div class="policy-header-bar">
+            <div class="policy-meta">
+              <div><strong>Application:</strong> Hina AI</div>
+              <div><strong>Official Store:</strong> <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store (toolvoraistore.vercel.app)</a></div>
+              <div><strong>Developer:</strong> Ankit Kumar (<a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">learnwithankit.odoo.com</a>)</div>
+              <div><strong>Effective Date:</strong> December 6, 2026</div>
+            </div>
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <button type="button" class="btn btn-outline" id="copyPolicyBtn">Copy Privacy Policy Text</button>
+              <span class="toast-copy" id="copyToast" role="status" aria-live="polite">Copied!</span>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>1. Overview &amp; Zero-Tracking Commitment</h3>
+            <p>
+              Hina AI is built as a local-first personal Android voice assistant. We do <strong>not</strong> sell your
+              personal data, do <strong>not</strong> display third-party advertisements, and do <strong>not</strong> embed
+              advertising SDKs, behavioral trackers, or hidden analytics telemetry.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h3>2. Data Stored Locally on Your Device</h3>
+            <ul>
+              <li><strong>App Preferences &amp; Memories:</strong> Your nickname, voice preferences, custom voice commands, app aliases, notes, to-dos, reminders, scheduled tasks, and optional action history are stored strictly on your device using Android <strong>Room SQLite</strong> and <strong>Jetpack DataStore</strong>.</li>
+              <li><strong>Security Password &amp; API Key Vault:</strong> Your vault password is stored only as a salted PBKDF2 cryptographic hash. Your optional ElevenLabs API Key and Google Gemini API Key are encrypted on-device using <strong>Android Keystore (AES-256-GCM)</strong>.</li>
+              <li><strong>Sensitive Information Filtering:</strong> <code>SensitiveContentFilter</code> actively blocks passwords, OTPs, UPI PINs, CVVs, and banking credentials from being saved in memory, clipboard history, or exported JSON backups.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>3. Cloud AI &amp; Voice Synthesis Disclosures (BYOK — Bring Your Own Key)</h3>
+            <ul>
+              <li><strong>Google Gemini API (Optional):</strong> Only when Online AI Mode is enabled <em>and</em> you enter your own Gemini API key, Hina AI sends your spoken/typed query text along with minimal relevant non-sensitive context directly to Google's Generative Language API (<code>generativelanguage.googleapis.com</code>) to generate responses.</li>
+              <li><strong>ElevenLabs Text-to-Speech (Optional):</strong> Only when you enter your own ElevenLabs API key (and optional pinned Voice ID), Hina AI sends sanitized reply text directly to ElevenLabs (<code>api.elevenlabs.io</code>) strictly using your configured Voice ID to synthesize spoken audio.</li>
+              <li><strong>Microphone Audio:</strong> Raw microphone audio is handled through Android's system speech recognition interface and is <strong>never</strong> continuously recorded or uploaded to developer-owned servers.</li>
+              <li><strong>Background Web Q&amp;A:</strong> When answering internet-dependent factual questions offline from Gemini, Hina AI fetches public web snippets on demand directly from the device.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>4. Accessibility Service &amp; Device Permissions Disclosure</h3>
+            <p>
+              All sensitive runtime and special permissions are <strong>strictly optional</strong>, requested only when
+              you trigger the corresponding feature, and can be revoked anytime in Android Settings.
+            </p>
+            <div class="perm-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Permission / Service</th>
+                    <th>Purpose in Hina AI</th>
+                    <th>Data Handling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Microphone</strong> (<code>RECORD_AUDIO</code>)</td>
+                    <td>Voice command input and optional user-enabled wake-word service.</td>
+                    <td>Audio processed on-demand; never uploaded to developer servers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Accessibility Service</strong></td>
+                    <td>User-initiated screen reading summary, navigation, and universal Copy/Paste inside active text fields.</td>
+                    <td>Passwords, OTPs, and sensitive fields are skipped; nothing transmitted without user action.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contacts &amp; Phone / Call Log</strong></td>
+                    <td>Voice dialing, resolving spoken contact names, and answering user queries about recent calls.</td>
+                    <td>Read locally on device; calls require explicit user confirmation.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SMS &amp; Notification Access</strong></td>
+                    <td>Reading/summarizing notifications or drafting messages when asked.</td>
+                    <td>Processed locally; outbound actions require user approval.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Location &amp; Calendar</strong></td>
+                    <td>Weather/location context and voice-created calendar events when invoked.</td>
+                    <td>Accessed only on demand; not tracked in background.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Overlay &amp; Exact Alarms</strong></td>
+                    <td>Floating voice orb UI and reliable execution of user-scheduled alarms/reminders.</td>
+                    <td>Local device functionality only.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>5. Data Retention, Backup &amp; User Control</h3>
+            <ul>
+              <li>You can clear saved memories, action history, or your encrypted ElevenLabs and Gemini API keys anytime inside the app's Settings &amp; Vault screens.</li>
+              <li>Exported JSON backups intentionally strip and exclude all encrypted API keys, password hashes, and sensitive content.</li>
+              <li>Uninstalling Hina AI permanently removes all local app databases and encrypted vault keys from your device.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>6. Children's Privacy</h3>
+            <p>
+              Hina AI is not directed toward children under the age of 13, and we do not knowingly collect personal
+              information from children.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h3>7. Policy Updates &amp; Contact</h3>
+            <p>
+              We may update this Privacy Policy as new Android features or compliance rules are introduced. Any updates
+              will be posted on this page with an updated effective date. For questions, support, or privacy inquiries,
+              contact developer <strong>Ankit Kumar</strong> via
+              <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">https://learnwithankit.odoo.com</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Credit Section -->
+    <section id="developer" class="section-alt">
+      <div class="container">
+        <div class="dev-credit-card">
+          <div class="dev-info-row">
+            <div class="dev-avatar" aria-hidden="true">AK</div>
+            <div class="dev-copy">
+              <span class="eyebrow" style="margin-bottom:0.55rem;">Designed &amp; Developed By</span>
+              <h2 style="font-size:clamp(1.45rem, 2.8vw, 1.95rem); margin-bottom:0.35rem; color:var(--warm-white);">
+                Ankit Kumar
+              </h2>
+              <p style="margin-bottom:0;">
+                Creator &amp; Android Developer of <strong>Hina AI</strong> — built with Kotlin, Jetpack Compose,
+                local-first security, and expressive Hinglish voice intelligence. Officially published on
+                <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>.
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://learnwithankit.odoo.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary dev-cta-btn"
+          >
+            Visit learnwithankit.odoo.com &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <a href="#top" class="brand" aria-label="Hina AI Home">
+            <span class="brand-orb-mini" aria-hidden="true">H</span>
+            <span>Hina AI</span>
+          </a>
+          <p class="footer-tagline">
+            Hindi &bull; Hinglish &bull; English Personal Voice Assistant &bull; Official Download on
+            <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#features">Features</a>
+          <a href="#setup-guide">Key Setup Guide</a>
+          <a href="#commands">Voice Commands</a>
+          <a href="#privacy-policy">Privacy Policy</a>
+          <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="yearSpan">2026</span> <strong>Hina AI</strong>. All rights reserved.
+        </div>
+        <div class="footer-credit-links">
+          <span>Developed by</span>
+          <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">Ankit Kumar</a>
+          <span>&bull;</span>
+          <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">learnwithankit.odoo.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var menuToggle = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Voice command category tabs
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      var panels = document.querySelectorAll(".command-panel");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = "tab-" + btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          panels.forEach(function (p) {
+            p.classList.remove("active");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          var targetPanel = document.getElementById(targetId);
+          if (targetPanel) {
+            targetPanel.classList.add("active");
+          }
+        });
+      });
+
+      // Copy Privacy Policy text button
+      var copyBtn = document.getElementById("copyPolicyBtn");
+      var policyDoc = document.getElementById("privacyPolicyDocument");
+      var copyToast = document.getElementById("copyToast");
+      if (copyBtn && policyDoc) {
+        copyBtn.addEventListener("click", function () {
+          var blocks = policyDoc.querySelectorAll(".policy-meta, .policy-block");
+          var textParts = ["Hina AI — Official Privacy Policy\n"];
+          blocks.forEach(function (el) {
+            textParts.push(el.innerText.trim());
+          });
+          var fullText = textParts.join("\n\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullText).then(function () {
+              showCopied();
+            }).catch(function () {
+              fallbackCopy(fullText);
+            });
+          } else {
+            fallbackCopy(fullText);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      function showCopied() {
+        if (!copyToast) return;
+        copyToast.classList.add("visible");
+        setTimeout(function () {
+          copyToast.classList.remove("visible");
+        }, 2500);
+      }
+
+      // Current year footer fallback
+      var yearSpan = document.getElementById("yearSpan");
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
