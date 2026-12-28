@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hina AI — Obsidian-Gold Liquid-Glass Personal Voice Assistant</title>
+  <meta name="description" content="Hina AI v4.0 is a local-first Android AI voice assistant with Liquid-Glass UI, Multimodal Chat, 20-Question Profile, 6 Distinct Gemini Voices, Silent Mode, Full Self-Control, Hindi/Hinglish/English Sync, and Unified Backup v5." />
+  <meta name="theme-color" content="#06070c" />
+  <style>
+    :root {
+      --bg-obsidian: #05060b;
+      --bg-elevated: #0b0e18;
+      --glass-fill: rgba(255, 255, 255, 0.055);
+      --glass-fill-strong: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 212, 128, 0.24);
+      --glass-border-subtle: rgba(255, 255, 255, 0.14);
+      --gold: #f5c451;
+      --champagne: #ffe39e;
+      --gold-deep: #c98f1c;
+      --violet: #9e5cff;
+      --emerald: #34d399;
+      --warm-white: #f8f5ec;
+      --warm-grey: #b5b3aa;
+      --muted: #8b8b97;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max-w: 1180px;
+      --shadow-glow: 0 18px 50px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-obsidian);
+      color: var(--warm-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 75% 50% at 15% -5%, rgba(245, 196, 81, 0.18), transparent 62%),
+        radial-gradient(ellipse 65% 48% at 88% 8%, rgba(158, 92, 255, 0.20), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 95%, rgba(245, 196, 81, 0.11), transparent 68%),
+        var(--bg-obsidian);
+      line-height: 1.65;
+    }
+
+    /* Ambient luminous arcs matching the Hina Chat obsidian-gold theme */
+    .ambient-bg {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .arc {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+    }
+
+    .arc-1 {
+      width: 680px;
+      height: 680px;
+      top: -390px;
+      left: -240px;
+      border: 1.5px solid rgba(245, 196, 81, 0.48);
+      box-shadow: 0 0 80px rgba(245, 196, 81, 0.25);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .arc-2 {
+      width: 620px;
+      height: 620px;
+      top: -280px;
+      right: -250px;
+      border: 1.5px solid rgba(158, 92, 255, 0.48);
+      box-shadow: 0 0 90px rgba(158, 92, 255, 0.24);
+      animation: drift 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .arc-3 {
+      width: 560px;
+      height: 560px;
+      bottom: -330px;
+      right: -180px;
+      border: 1.5px solid rgba(255, 218, 128, 0.36);
+      box-shadow: 0 0 70px rgba(245, 196, 81, 0.18);
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(18px, 14px) scale(1.03); }
+    }
+
+    /* Subtle floating gold dust particles */
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--champagne) 0%, rgba(245, 196, 81, 0.15) 70%, transparent 100%);
+      animation: floatSpark 7s ease-in-out infinite;
+    }
+    .s1 { width: 5px; height: 5px; top: 18%; left: 12%; animation-delay: 0s; }
+    .s2 { width: 4px; height: 4px; top: 28%; left: 82%; animation-delay: 1.6s; }
+    .s3 { width: 6px; height: 6px; top: 54%; left: 7%; animation-delay: 2.8s; }
+    .s4 { width: 4px; height: 4px; top: 68%; left: 90%; animation-delay: 0.9s; }
+    .s5 { width: 5px; height: 5px; top: 82%; left: 26%; animation-delay: 3.4s; }
+
+    @keyframes floatSpark {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(-16px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    a {
+      color: var(--champagne);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    a:hover { color: var(--gold); }
+
+    /* Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: rgba(6, 7, 13, 0.68);
+      border-bottom: 1px solid rgba(255, 227, 158, 0.14);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--champagne);
+    }
+
+    .brand-orb-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0b0b0f;
+      background: radial-gradient(circle at 30% 30%, #fff0bd, var(--gold) 58%, var(--gold-deep));
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      color: var(--warm-grey);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--champagne); }
+
+    .nav-cta {
+      padding: 0.56rem 1.08rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe39e, var(--gold));
+      color: #09090d !important;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      box-shadow: 0 6px 22px rgba(245, 196, 81, 0.28);
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-fill);
+      color: var(--champagne);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.86rem 1.48rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffecb5 0%, var(--gold) 65%, var(--gold-deep) 100%);
+      color: #08080c;
+      box-shadow: 0 10px 30px rgba(245, 196, 81, 0.30);
+    }
+
+    .btn-glass {
+      background: var(--glass-fill-strong);
+      border-color: var(--glass-border);
+      color: var(--warm-white);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.13); }
+
+    /* Shared Glass Surface */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(12, 16, 28, 0.52) 100%);
+      border: 1px solid var(--glass-border-subtle);
+      border-top-color: rgba(255, 232, 179, 0.32);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 196, 81, 0.44);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      border: 1px solid rgba(245, 196, 81, 0.38);
+      background: rgba(245, 196, 81, 0.09);
+      margin-bottom: 1.2rem;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.9vw, 3.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.15rem;
+      background: linear-gradient(125deg, #ffffff 0%, var(--champagne) 48%, var(--gold) 85%, #d6b6ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      color: var(--warm-grey);
+      max-width: 56ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat-pill {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--champagne);
+    }
+    .stat-pill span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Cosmic Orb Visual */
+    .orb-showcase {
+      display: grid;
+      place-items: center;
+      padding: 2.2rem 1.4rem;
+      text-align: center;
+    }
+
+    .cosmic-orb-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 196, 81, 0.45);
+      animation: spin 18s linear infinite;
+    }
+    .orb-ring.r2 {
+      inset: 14px;
+      border-color: rgba(158, 92, 255, 0.55);
+      border-style: dashed;
+      animation: spinRev 24s linear infinite;
+    }
+
+    .orb-core {
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255, 247, 214, 0.95) 0%, rgba(245, 196, 81, 0.85) 36%, rgba(158, 92, 255, 0.68) 72%, rgba(8, 10, 20, 0.95) 100%);
+      box-shadow:
+        0 0 46px rgba(245, 196, 81, 0.52),
+        0 0 92px rgba(158, 92, 255, 0.40),
+        inset 0 0 28px rgba(255, 255, 255, 0.45);
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+    }
+
+    .orb-caption {
+      font-size: 0.86rem;
+      color: var(--champagne);
+      font-weight: 600;
+    }
+    .orb-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+    .section-alt {
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.018), transparent);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 2.3rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+      line-height: 1.18;
+      color: var(--warm-white);
+      margin-bottom: 0.65rem;
+    }
+    .section-head p {
+      color: var(--warm-grey);
+      font-size: 1.02rem;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      padding: 1.55rem;
+    }
+    .feature-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      color: var(--champagne);
+      background: rgba(245, 196, 81, 0.11);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+    }
+    .feature-badge.violet {
+      color: #e4d4ff;
+      background: rgba(158, 92, 255, 0.14);
+      border-color: rgba(158, 92, 255, 0.36);
+    }
+    .feature-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+      color: var(--warm-white);
+    }
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--warm-grey);
+    }
+
+    /* Voice Showcase */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .voice-chip {
+      padding: 1.1rem 0.85rem;
+      text-align: center;
+    }
+    .voice-avatar {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 0.6rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #09090d;
+      background: linear-gradient(135deg, var(--champagne), var(--gold));
+    }
+    .voice-avatar.male {
+      background: linear-gradient(135deg, #d7bfff, var(--violet));
+      color: #fff;
+    }
+    .voice-chip strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--warm-white);
+    }
+    .voice-chip span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--champagne);
+      margin-top: 0.15rem;
+    }
+    .voice-chip small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Language Sync Strip */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+    .lang-card {
+      padding: 1.4rem;
+    }
+    .lang-card h3 {
+      color: var(--champagne);
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+    .lang-card p {
+      font-size: 0.9rem;
+      color: var(--warm-grey);
+    }
+
+    /* Setup Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+    .step-card {
+      padding: 1.55rem;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #09090d;
+      background: linear-gradient(135deg, var(--champagne), var(--gold));
+      margin-bottom: 0.9rem;
+    }
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--warm-grey);
+    }
+
+    /* Interactive Command Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.4rem;
+    }
+    .tab-btn {
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-fill);
+      color: var(--warm-grey);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--champagne), var(--gold));
+      color: #08080c;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(245, 196, 81, 0.24);
+    }
+    .command-panel {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .command-panel.active { display: grid; }
+    .cmd-item {
+      padding: 1.15rem 1.25rem;
+    }
+    .cmd-item code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--champagne);
+      margin-bottom: 0.25rem;
+    }
+    .cmd-item p {
+      font-size: 0.88rem;
+      color: var(--warm-grey);
+    }
+
+    /* Privacy Policy */
+    .policy-wrap {
+      padding: 2rem;
+    }
+    .policy-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .policy-meta {
+      font-size: 0.88rem;
+      color: var(--champagne);
+    }
+    .policy-block {
+      margin-bottom: 1.45rem;
+    }
+    .policy-block h3 {
+      font-size: 1.06rem;
+      color: var(--champagne);
+      margin-bottom: 0.45rem;
+    }
+    .policy-block p, .policy-block li {
+      font-size: 0.92rem;
+      color: var(--warm-grey);
+    }
+    .policy-block ul {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .policy-block code {
+      font-size: 0.84rem;
+      color: var(--champagne);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.1rem 0.35rem;
+      border-radius: 6px;
+    }
+    .perm-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--warm-grey);
+    }
+    th {
+      color: var(--champagne);
+      background: rgba(255, 255, 255, 0.045);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--champagne), var(--gold));
+      color: #08080c;
+      font-weight: 700;
+      font-size: 0.86rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+    .copy-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Developer Card */
+    .dev-credit-card {
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .dev-info-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex: 1;
+      min-width: 260px;
+    }
+    .dev-avatar {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #0a0a0e;
+      background: radial-gradient(circle at 30% 30%, #fff0bd, var(--gold));
+      box-shadow: 0 0 26px rgba(245, 196, 81, 0.38);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 2.8rem 0 2.2rem;
+      background: rgba(5, 6, 11, 0.72);
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+    .footer-tagline {
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      align-items: center;
+    }
+    .footer-nav a {
+      font-size: 0.88rem;
+      color: var(--warm-grey);
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .features-grid, .steps-grid, .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .voices-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        padding: 1.1rem;
+        border-radius: var(--radius-lg);
+        background: rgba(9, 11, 20, 0.96);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(22px);
+      }
+      .nav-links.open { display: flex; }
+      .features-grid, .steps-grid, .lang-grid, .command-panel { grid-template-columns: 1fr; }
+      .voices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .policy-wrap, .dev-credit-card { padding: 1.3rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="arc arc-1"></div>
+    <div class="arc arc-2"></div>
+    <div class="arc arc-3"></div>
+    <span class="sparkle s1"></span>
+    <span class="sparkle s2"></span>
+    <span class="sparkle s3"></span>
+    <span class="sparkle s4"></span>
+    <span class="sparkle s5"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Hina AI Home">
+        <span class="brand-orb-mini" aria-hidden="true">H</span>
+        <span>Hina AI</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#voices">Voices</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#setup-guide">Setup</a></li>
+        <li><a href="#privacy-policy">Privacy</a></li>
+        <li>
+          <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            Get Hina AI
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot-pulse"></span> Hina AI v4.0 • Local-First Android Assistant</span>
+          <h1>Obsidian-Gold Liquid-Glass AI That Speaks Your Language</h1>
+          <p class="hero-lead">
+            Meet the upgraded <strong>Hina AI</strong> — featuring transparent Liquid-Glass UI, Multimodal Chat (images, videos, PDFs &amp; code),
+            a 20-question Personal Profile, Best Friend Mode, Silent Mode with full in-app self-control, 6 distinct Gemini voices,
+            Hindi / Hinglish / English full UI &amp; voice sync, and Unified Backup v5.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Download on ToolvorAI Store &rarr;
+            </a>
+            <a href="#features" class="btn btn-glass">Explore v4.0 Features</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>6 Voices</strong>
+              <span>3 Female • 3 Male</span>
+            </div>
+            <div class="stat-pill">
+              <strong>3 Languages</strong>
+              <span>UI + Voice Synced</span>
+            </div>
+            <div class="stat-pill">
+              <strong>20 Q&amp;A</strong>
+              <span>Personal Profile</span>
+            </div>
+            <div class="stat-pill">
+              <strong>Backup v5</strong>
+              <span>1-File Full Restore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card orb-showcase">
+          <div class="cosmic-orb-wrap" aria-hidden="true">
+            <div class="orb-ring"></div>
+            <div class="orb-ring r2"></div>
+            <div class="orb-core"></div>
+          </div>
+          <div class="orb-caption">Animated Cosmic Orb &amp; Glowing Edges</div>
+          <div class="orb-sub">Listening • Searching • Analysing • Speaking</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Engineered for Android 10+</span>
+          <h2>Everything Upgraded in Hina AI v4.0</h2>
+          <p>Built natively with Kotlin, Jetpack Compose, Room SQLite, DataStore, and AES-256-GCM encryption — no ads, no trackers, no developer cloud server.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card">
+            <span class="feature-badge">Liquid-Glass</span>
+            <h3>Transparent iOS-Style Glass UI</h3>
+            <p>Obsidian-gold and violet frosted surfaces with crisp light-edge borders, fluid animations, and subtle neon Glowing Edges you can toggle ON/OFF anytime.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge violet">Multimodal</span>
+            <h3>Hina Chat — Files, Images &amp; Videos</h3>
+            <p>Positioned cleanly between Memory and History. Upload PDFs, code, documents, images, or videos via Android's zero-permission picker and ask anything about them.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge">Personalization</span>
+            <h3>20-Question Personal Profile</h3>
+            <p>Share your name, hobbies, favorite games, music, and daily preferences across 20 optional questions. Hina uses them naturally in Voice, Chat, and Best Friend Mode.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge violet">Self-Control</span>
+            <h3>Silent Mode &amp; Full App Control</h3>
+            <p>Say <em>"silent mode activated"</em> to run commands quietly with zero spoken explanation. Control toggles, voices, language, orb size, backups, and navigation by voice or chat.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge">Companion</span>
+            <h3>Best Friend Mode</h3>
+            <p>Natural, playful Hindi/Hinglish/English conversations with proactive check-ins, memory continuity, school/sleep routine awareness, and instant pause/resume/stop control.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge violet">Web Research</span>
+            <h3>Silent Background Web Agent</h3>
+            <p>Researches real-time queries silently in the background without opening Chrome, displays live orb animations, and attaches verified clickable source links.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge">Accessibility</span>
+            <h3>Real-Time Screen &amp; Icon Reader</h3>
+            <p>Reads visible text and UI icons (search, home, back, Google icons and more) on command while blocking password fields, OTPs, and banking apps.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge violet">Productivity</span>
+            <h3>In-App Alarms &amp; Offline Hub</h3>
+            <p>Schedule in-app alarms using your real phone ringtones or custom audio, plus offline notes, to-dos, expenses, goals, stopwatch/timer, local math, and macros.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-badge">Backup v5</span>
+            <h3>One-File Unified Backup &amp; Restore</h3>
+            <p>Daily 6:00 AM Downloads backup plus manual Export/Import JSON v5 covering Profile, Chat, History, Memories, Alarms, Expenses, Tasks, Settings, and optional Gemini API key — never password hashes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Distinct Gemini Voices -->
+    <section id="voices">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built-In Voice Personas</span>
+          <h2>6 Distinct Anime-Inspired Gemini Voices</h2>
+          <p>Powered directly by your single Google Gemini API key — zero extra voice keys needed. Each voice keeps its distinct pitch, pacing, and delivery style.</p>
+        </div>
+
+        <div class="voices-grid">
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar">H</div>
+            <strong>Hinata</strong>
+            <span>Female</span>
+            <small>Warm &amp; Gentle</small>
+          </div>
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar">N</div>
+            <strong>Nezuko</strong>
+            <span>Female</span>
+            <small>Soft &amp; Sweet</small>
+          </div>
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar">S</div>
+            <strong>Sakura</strong>
+            <span>Female</span>
+            <small>Bright &amp; Crisp</small>
+          </div>
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar male">N</div>
+            <strong>Naruto</strong>
+            <span>Male</span>
+            <small>Energetic &amp; Bold</small>
+          </div>
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar male">Z</div>
+            <strong>Zenitsu</strong>
+            <span>Male</span>
+            <small>Expressive &amp; Sharp</small>
+          </div>
+          <div class="glass-card voice-chip">
+            <div class="voice-avatar male">S</div>
+            <strong>Sasuke</strong>
+            <span>Male</span>
+            <small>Calm &amp; Deep</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Language Full Sync -->
+    <section id="languages" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">True Text + Voice Sync</span>
+          <h2>One Language Toggle Switches Everything</h2>
+          <p>Select Hindi, Hinglish, or English inside <strong>Settings &rarr; Vault, Voice &amp; Backup</strong> and watch the UI text, AI chat replies, and spoken voice align instantly.</p>
+        </div>
+
+        <div class="lang-grid">
+          <div class="glass-card lang-card">
+            <h3>हिंदी (Hindi • hi-IN)</h3>
+            <p>ऐप के सभी मेन्यू, चैट, सेटिंग्स, प्राइवेसी टेक्स्ट और हिना की आवाज़ देवनागरी हिंदी में एक साथ सिंक रहते हैं।</p>
+          </div>
+          <div class="glass-card lang-card">
+            <h3>Hinglish (en-IN)</h3>
+            <p>Natural everyday Roman Hindi + English mix — app labels, status messages, aur Hina ke voice replies sab Hinglish mein.</p>
+          </div>
+          <div class="glass-card lang-card">
+            <h3>English (en-US)</h3>
+            <p>Crisp, clean English across every screen, button, multimodal chat reply, and spoken voice confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Voice Commands -->
+    <section id="commands">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Try Saying or Typing</span>
+          <h2>Voice &amp; Chat Command Showcase</h2>
+          <p>Speak naturally or type inside Hina Chat to control your device and every feature inside Hina AI.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Command Categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="apps">Apps &amp; Screen</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="chat">Chat &amp; Profile</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="silent">Silent &amp; Self-Control</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="offline">Best Friend &amp; Offline</button>
+        </div>
+
+        <div class="command-panel active" id="tab-apps">
+          <div class="glass-card cmd-item">
+            <code>"Open YouTube"</code>
+            <p>Launches installed apps instantly using smart aliases and voice matching.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Click search icon"</code>
+            <p>Uses real-time Accessibility icon &amp; text reading to tap on-screen controls.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Set alarm for 6:30 AM"</code>
+            <p>Creates an in-app alarm ringing with your chosen phone ringtone or audio.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"What is my battery level?"</code>
+            <p>Reports instant device telemetry completely offline with zero delay.</p>
+          </div>
+        </div>
+
+        <div class="command-panel" id="tab-chat">
+          <div class="glass-card cmd-item">
+            <code>"Summarize this PDF / image / video"</code>
+            <p>Attach any document, photo, or clip in Hina Chat for instant multimodal analysis.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Open my profile"</code>
+            <p>Jumps straight to your 20-question profile to teach Hina about your preferences.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Solve 2x + 14 = 38"</code>
+            <p>Instant offline math and linear equation solver built into Hina's local core.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Latest tech news today"</code>
+            <p>Performs silent background web research and attaches clickable source chips.</p>
+          </div>
+        </div>
+
+        <div class="command-panel" id="tab-silent">
+          <div class="glass-card cmd-item">
+            <code>"Silent mode activated"</code>
+            <p>Turns on Silent Mode so future commands execute quietly without spoken chatter.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Silent mode deactivated"</code>
+            <p>Restores spoken voice confirmations immediately across voice and commands.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Change voice to Sasuke"</code>
+            <p>Switches cleanly among Hinata, Nezuko, Sakura, Naruto, Zenitsu, and Sasuke.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Switch language to Hindi"</code>
+            <p>Updates app UI text, AI chat replies, and spoken voice language together.</p>
+          </div>
+        </div>
+
+        <div class="command-panel" id="tab-offline">
+          <div class="glass-card cmd-item">
+            <code>"Turn on Best Friend Mode"</code>
+            <p>Activates warm, playful companion check-ins respecting school &amp; sleep routines.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"I'm busy / Abhi kaam hai"</code>
+            <p>Pauses proactive check-ins immediately so Hina respects your focus time.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Turn off Glowing Edges"</code>
+            <p>Controls visual neon edge glows, banners, and orb size from Settings or voice.</p>
+          </div>
+          <div class="glass-card cmd-item">
+            <code>"Save backup now"</code>
+            <p>Exports a complete Unified Backup v5 JSON snapshot into your Downloads folder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup Guide -->
+    <section id="setup-guide" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple 3-Step BYOK Setup</span>
+          <h2>One Encrypted Gemini Key Powers Everything</h2>
+          <p>No extra third-party voice keys required. Your single Google Gemini API key unlocks AI reasoning, multimodal Chat file reading, live web synthesis, and all 6 distinct voices.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="glass-card step-card">
+            <div class="step-num">1</div>
+            <h3>Create Your Security Password</h3>
+            <p>On first launch, set your local Security Password. It is stored solely as a salted PBKDF2 hash and locks your encrypted API key vault.</p>
+          </div>
+          <div class="glass-card step-card">
+            <div class="step-num">2</div>
+            <h3>Add Gemini API Key in Vault</h3>
+            <p>Open <strong>Settings &rarr; Vault, Voice, Backup &amp; Sensitive</strong>, unlock the vault, and paste your Google AI Studio Gemini API key. Encrypted with Android Keystore AES-256-GCM.</p>
+          </div>
+          <div class="glass-card step-card">
+            <div class="step-num">3</div>
+            <h3>Pick Voice, Language &amp; Profile</h3>
+            <p>Choose one of the 6 voices, select Hindi / Hinglish / English, and fill up to 20 optional questions inside <strong>My Profile</strong> for deeply personalized replies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Privacy Policy -->
+    <section id="privacy-policy">
+      <div class="container">
+        <div class="glass-card policy-wrap" id="privacyPolicyDocument">
+          <div class="policy-head-row">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.5rem;">Official Legal Disclosure</span>
+              <h2 style="font-size:clamp(1.5rem, 2.8vw, 2.15rem);">Hina AI — Privacy Policy</h2>
+              <div class="policy-meta">Effective Date: December 28, 2026 &bull; App Version 4.0 &bull; Backup Schema v5</div>
+            </div>
+            <button type="button" class="btn btn-glass" id="copyPolicyBtn">Copy Policy Text</button>
+          </div>
+
+          <div class="policy-block">
+            <h3>1. Zero-Tracking &amp; Local-First Commitment</h3>
+            <p>
+              Hina AI is engineered as a local-first Android voice assistant. We do <strong>not</strong> sell personal data,
+              do <strong>not</strong> serve ads, and do <strong>not</strong> embed advertising SDKs, behavioral trackers,
+              or developer analytics servers.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h3>2. Data Stored Locally on Your Device</h3>
+            <ul>
+              <li><strong>Personal Data &amp; Preferences:</strong> Your nickname, 20-question <strong>My Profile</strong> answers, multimodal <strong>Hina Chat</strong> history, memories, voice/language preferences, Silent Mode state, alarms, notes, to-dos, expenses, goals, schedules, routines, custom commands, and app aliases are stored locally using <strong>Room SQLite</strong> and <strong>Jetpack DataStore</strong>.</li>
+              <li><strong>Encrypted Vault:</strong> Your Security Password is stored strictly as a salted PBKDF2 hash. Your optional Google Gemini API key is encrypted on-device with <strong>Android Keystore (AES-256-GCM)</strong>.</li>
+              <li><strong>Sensitive Content Protection:</strong> <code>SensitiveContentFilter</code> actively blocks passwords, OTPs, UPI PINs, CVVs, and banking credentials from memory, clipboard history, and knowledge docs.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>3. Cloud AI &amp; Voice Synthesis (BYOK — Bring Your Own Key)</h3>
+            <ul>
+              <li><strong>Google Gemini API (Optional):</strong> Only when Online AI Mode is active <em>and</em> you provide your own Gemini API key, Hina sends your query, minimal relevant local profile/memory context, or user-selected Chat attachments directly to Google's Generative Language API (<code>generativelanguage.googleapis.com</code>) for AI responses and voice synthesis across the 6 built-in voice personas.</li>
+              <li><strong>Microphone &amp; 3-Language Sync:</strong> Speech recognition uses Android's system recognizer on demand with zero continuous developer-server recording. Switching between Hindi, Hinglish, or English updates both app UI text and AI/voice output together.</li>
+              <li><strong>Silent Background Web Research:</strong> When online factual verification runs, public web search snippets are fetched directly from the device without opening external browsers.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>4. Permissions &amp; Accessibility Service Transparency</h3>
+            <div class="perm-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Permission / Service</th>
+                    <th>Purpose</th>
+                    <th>Privacy Guarantee</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Microphone</strong> (<code>RECORD_AUDIO</code>)</td>
+                    <td>Voice commands and optional wake-word standby.</td>
+                    <td>Processed on demand; never sent to developer servers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Accessibility Service</strong></td>
+                    <td>User-commanded screen/icon reading and tap navigation.</td>
+                    <td>Password fields, OTP prompts &amp; banking apps are skipped.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Photo / Document Picker</strong></td>
+                    <td>Attaching images, videos, PDFs, or text files in Hina Chat.</td>
+                    <td>Uses zero-permission Android SAF picker (no broad storage scan).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contacts, Phone &amp; SMS</strong></td>
+                    <td>Voice calling and drafted messages when requested.</td>
+                    <td>Explicit confirmation with 30-second auto-cancel timeout.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Notifications &amp; Exact Alarms</strong></td>
+                    <td>Real notification alerts, Glowing Edges toggle &amp; in-app alarms.</td>
+                    <td>Handled locally with full ON/OFF user toggles.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="policy-block">
+            <h3>5. Unified Backup v5 &amp; User Control</h3>
+            <ul>
+              <li>Inside <strong>Settings &rarr; Vault, Voice, Backup &amp; Sensitive</strong>, Unified Backup v5 exports all local app data (including your 20-Q Profile, Chat, History, Memories, Alarms, Expenses, Tasks, Settings, and your optional Gemini API key) into one private JSON file so restoring sets up your app seamlessly.</li>
+              <li><strong>Security Password hashes are NEVER exported.</strong> Always store backup JSON files privately since they may include your Gemini API key.</li>
+              <li>Uninstalling Hina AI permanently removes all local databases and Android Keystore encrypted keys from your device.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>6. Contact &amp; Official Support</h3>
+            <p>
+              For privacy inquiries, feedback, or support, reach developer <strong>Ankit Kumar</strong> at
+              <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">https://learnwithankit.odoo.com</a>
+              or visit the official website at
+              <a href="https://businesswithankit.github.io/Hinaaiofficial/" target="_blank" rel="noopener noreferrer">businesswithankit.github.io/Hinaaiofficial</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Credit -->
+    <section id="developer" class="section-alt">
+      <div class="container">
+        <div class="glass-card dev-credit-card">
+          <div class="dev-info-row">
+            <div class="dev-avatar" aria-hidden="true">AK</div>
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.45rem;">Designed &amp; Developed By</span>
+              <h2 style="font-size:clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom:0.3rem;">Ankit Kumar</h2>
+              <p style="font-size:0.94rem; color:var(--warm-grey);">
+                Creator of <strong>Hina AI</strong> — built natively with Kotlin, Jetpack Compose, Liquid-Glass design,
+                and privacy-first Hindi, Hinglish &amp; English intelligence. Published officially on
+                <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>.
+              </p>
+            </div>
+          </div>
+          <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Visit learnwithankit.odoo.com &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand" aria-label="Hina AI Home">
+            <span class="brand-orb-mini" aria-hidden="true">H</span>
+            <span>Hina AI</span>
+          </a>
+          <p class="footer-tagline">
+            Hindi &bull; Hinglish &bull; English Personal Voice Assistant &bull; Official Download on
+            <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#features">Features</a>
+          <a href="#voices">Voices</a>
+          <a href="#languages">Languages</a>
+          <a href="#commands">Commands</a>
+          <a href="#setup-guide">Setup Guide</a>
+          <a href="#privacy-policy">Privacy Policy</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="yearSpan">2026</span> <strong>POWERED BY HINA AI</strong>. All rights reserved.</div>
+        <div class="footer-credit-links">
+          <span>Developed by</span>
+          <a href="https://learnwithankit.odoo.com" target="_blank" rel="noopener noreferrer">Ankit Kumar</a>
+          <span>&bull;</span>
+          <a href="https://toolvoraistore.vercel.app" target="_blank" rel="noopener noreferrer">ToolvorAI Store</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Privacy Policy copied!</div>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      var panels = document.querySelectorAll(".command-panel");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = "tab-" + btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          panels.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          var panel = document.getElementById(targetId);
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      var copyBtn = document.getElementById("copyPolicyBtn");
+      var policyDoc = document.getElementById("privacyPolicyDocument");
+      var copyToast = document.getElementById("copyToast");
+      if (copyBtn && policyDoc) {
+        copyBtn.addEventListener("click", function () {
+          var parts = ["Hina AI — Official Privacy Policy\n"];
+          policyDoc.querySelectorAll(".policy-meta, .policy-block").forEach(function (el) {
+            parts.push(el.innerText.trim());
+          });
+          var text = parts.join("\n\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(function () { fallbackCopy(text); });
+          } else {
+            fallbackCopy(text);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); showCopied(); } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      function showCopied() {
+        if (!copyToast) return;
+        copyToast.classList.add("visible");
+        setTimeout(function () { copyToast.classList.remove("visible"); }, 2400);
+      }
+
+      var yearSpan = document.getElementById("yearSpan");
+      if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
